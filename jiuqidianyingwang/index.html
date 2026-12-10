@@ -1,0 +1,825 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>九七电影网影视大全_高清影视资源在线观看_热门电影剧集推荐</title>
+<meta name="description" content="九七电影网影视大全，汇集热门电影、电视剧、综艺与动漫资源，提供高清在线观看与精选片单推荐，帮您快速找到想看的好片。">
+<meta name="keywords" content="九七电影网影视大全,高清影视,电影推荐,剧集推荐">
+<meta name="author" content="九七电影网影视大全">
+<meta name="robots" content="index,follow">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#1f6feb;
+  --brand-dark:#0b3d91;
+  --brand-light:#e8f1ff;
+  --accent:#ff7a3d;
+  --accent-soft:#fff1e8;
+  --ink:#16202e;
+  --ink-2:#3c4a5f;
+  --muted:#68788f;
+  --line:#dde5f0;
+  --bg:#f6f9fe;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 24px rgba(23,49,90,.08);
+  --shadow-hover:0 14px 34px rgba(23,49,90,.16);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 clamp(14px,3vw,28px)}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:10px 16px;z-index:999;border-radius:0 0 8px 0}
+.skip:focus{left:0}
+
+/* ---------- header ---------- */
+header.site{
+  position:sticky;top:0;z-index:100;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{display:flex;align-items:center;gap:18px;min-height:66px;flex-wrap:wrap}
+.logo{
+  font-size:clamp(1.05rem,2.4vw,1.32rem);
+  font-weight:800;letter-spacing:.5px;
+  color:var(--brand-dark);
+  display:flex;align-items:center;gap:8px;white-space:nowrap;
+}
+.logo .dot{
+  width:10px;height:10px;border-radius:50%;
+  background:linear-gradient(135deg,var(--brand),var(--accent));
+  display:inline-block;
+}
+nav.main{margin-left:auto}
+nav.main ul{display:flex;gap:4px;flex-wrap:wrap}
+nav.main a{
+  display:block;padding:8px 12px;border-radius:9px;
+  font-size:.94rem;font-weight:500;color:var(--ink-2);
+  transition:background .2s,color .2s;
+}
+nav.main a:hover,nav.main a:focus-visible{background:var(--brand-light);color:var(--brand-dark);outline:none}
+nav.main a.active{color:var(--brand);background:var(--brand-light)}
+.burger{
+  display:none;margin-left:auto;
+  width:44px;height:44px;border:1px solid var(--line);border-radius:10px;
+  background:#fff;cursor:pointer;align-items:center;justify-content:center;
+}
+.burger span{display:block;width:20px;height:2px;background:var(--ink);position:relative;transition:.25s}
+.burger span::before,.burger span::after{
+  content:"";position:absolute;left:0;width:20px;height:2px;background:var(--ink);transition:.25s;
+}
+.burger span::before{top:-6px}
+.burger span::after{top:6px}
+.burger[aria-expanded="true"] span{background:transparent}
+.burger[aria-expanded="true"] span::before{top:0;transform:rotate(45deg)}
+.burger[aria-expanded="true"] span::after{top:0;transform:rotate(-45deg)}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(900px 420px at 80% -10%,rgba(31,111,235,.22),transparent 62%),
+    radial-gradient(700px 380px at 6% 110%,rgba(255,122,61,.18),transparent 60%),
+    linear-gradient(160deg,#0d2a5c 0%,#123a78 46%,#174a95 100%);
+  color:#eef4ff;
+  padding:clamp(46px,7vw,86px) 0 clamp(40px,6vw,72px);
+}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,4vw,52px);align-items:center}
+.hero h1{font-size:clamp(1.62rem,4.2vw,2.72rem);line-height:1.3;font-weight:800;letter-spacing:.4px}
+.hero h1 em{font-style:normal;color:#ffd2b8}
+.hero p.lead{margin-top:16px;color:#c9dcff;font-size:clamp(.96rem,1.5vw,1.06rem);max-width:34em}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:12px 22px;border-radius:11px;font-size:.95rem;font-weight:600;
+  border:1px solid transparent;cursor:pointer;transition:.22s;font-family:inherit;
+}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 8px 22px rgba(255,122,61,.34)}
+.btn-primary:hover{background:#f2672a;transform:translateY(-2px)}
+.btn-ghost{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.34)}
+.btn-ghost:hover{background:rgba(255,255,255,.2)}
+.hero-stats{display:flex;gap:clamp(16px,3vw,36px);margin-top:34px;flex-wrap:wrap}
+.hero-stats div strong{display:block;font-size:clamp(1.2rem,2.6vw,1.6rem);color:#fff;line-height:1.2}
+.hero-stats div span{font-size:.84rem;color:#a9c4ec}
+.hero-poster{
+  border-radius:20px;overflow:hidden;box-shadow:0 26px 60px rgba(3,15,38,.55);
+  border:1px solid rgba(255,255,255,.16);
+  transform:rotate(-1.2deg);
+}
+.hero-poster img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
+.hero-poster figcaption{
+  background:rgba(6,20,44,.82);padding:10px 14px;font-size:.82rem;color:#bcd3f5;
+}
+
+/* ---------- section base ---------- */
+section{padding:clamp(38px,6vw,70px) 0}
+.sec-head{max-width:760px;margin-bottom:clamp(22px,3.4vw,36px)}
+.eyebrow{
+  display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:2px;
+  color:var(--brand);background:var(--brand-light);
+  padding:4px 12px;border-radius:999px;margin-bottom:12px;
+}
+.sec-head h2{font-size:clamp(1.28rem,3vw,1.86rem);line-height:1.35;color:var(--brand-dark)}
+.sec-head p{margin-top:10px;color:var(--muted);font-size:.96rem}
+
+/* ---------- search & filter ---------- */
+.toolbar{
+  display:flex;gap:12px;flex-wrap:wrap;align-items:center;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:14px;box-shadow:var(--shadow);margin-bottom:24px;
+}
+.toolbar input[type="search"]{
+  flex:1 1 240px;min-width:0;padding:11px 14px;border-radius:10px;
+  border:1px solid var(--line);background:#fbfdff;font-size:.94rem;font-family:inherit;color:var(--ink);
+}
+.toolbar input[type="search"]:focus{outline:2px solid var(--brand);outline-offset:1px;border-color:var(--brand)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{
+  padding:8px 15px;border-radius:999px;border:1px solid var(--line);background:#fff;
+  font-size:.86rem;color:var(--ink-2);cursor:pointer;transition:.2s;font-family:inherit;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand)}
+.chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.filter-note{font-size:.86rem;color:var(--muted);margin-bottom:14px}
+.filter-note b{color:var(--brand-dark)}
+
+/* ---------- movie grid ---------- */
+.grid-movies{
+  display:grid;gap:clamp(14px,2.2vw,22px);
+  grid-template-columns:repeat(auto-fill,minmax(min(100%,236px),1fr));
+}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .25s,box-shadow .25s,border-color .25s;
+}
+.card:hover,.card:focus-within{
+  transform:translateY(-5px);box-shadow:var(--shadow-hover);border-color:#c3d7f4;
+}
+.card-media{position:relative;overflow:hidden;background:#dce7f7}
+.card-media img{width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .45s}
+.card:hover .card-media img{transform:scale(1.05)}
+.badge{
+  position:absolute;top:10px;left:10px;
+  background:rgba(11,61,145,.9);color:#fff;
+  font-size:.74rem;padding:3px 9px;border-radius:6px;letter-spacing:.5px;
+}
+.score{
+  position:absolute;right:10px;bottom:10px;
+  background:rgba(255,122,61,.95);color:#fff;font-weight:700;
+  font-size:.82rem;padding:3px 9px;border-radius:7px;
+}
+.card-body{padding:14px 15px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card-body h3{font-size:1rem;color:var(--ink);line-height:1.45}
+.card-body .meta{font-size:.82rem;color:var(--muted)}
+.card-body p{font-size:.87rem;color:var(--ink-2);flex:1}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px}
+.like{
+  display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);
+  background:#fff;border-radius:999px;padding:5px 12px;font-size:.82rem;color:var(--ink-2);
+  cursor:pointer;font-family:inherit;transition:.2s;
+}
+.like:hover{border-color:var(--accent);color:var(--accent)}
+.like[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:#c8490c;font-weight:600}
+.like .heart{transition:transform .2s}
+.like[aria-pressed="true"] .heart{transform:scale(1.2)}
+.tagline{font-size:.76rem;color:var(--brand);background:var(--brand-light);padding:3px 9px;border-radius:6px}
+.empty{
+  display:none;padding:40px 20px;text-align:center;color:var(--muted);
+  background:#fff;border:1px dashed var(--line);border-radius:var(--radius);
+}
+.empty.show{display:block}
+
+/* ---------- features ---------- */
+.feature-band{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.grid-feat{display:grid;gap:clamp(14px,2.2vw,20px);grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.feat{
+  padding:22px;border-radius:var(--radius);background:linear-gradient(170deg,#ffffff,#f4f8ff);
+  border:1px solid var(--line);transition:.25s;
+}
+.feat:hover{box-shadow:var(--shadow);transform:translateY(-3px)}
+.feat .ico{
+  width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+  background:var(--brand-light);color:var(--brand);font-size:1.2rem;font-weight:800;margin-bottom:14px;
+}
+.feat h3{font-size:1.02rem;margin-bottom:8px;color:var(--brand-dark)}
+.feat p{font-size:.9rem;color:var(--ink-2)}
+
+/* ---------- article + aside ---------- */
+.split{display:grid;grid-template-columns:1.5fr .9fr;gap:clamp(20px,3vw,34px);align-items:start}
+.prose h2{font-size:clamp(1.24rem,2.6vw,1.7rem);color:var(--brand-dark);margin-top:26px}
+.prose h2:first-child{margin-top:0}
+.prose h3{font-size:1.05rem;color:var(--ink);margin:20px 0 8px}
+.prose p{color:var(--ink-2);font-size:.95rem;margin-top:10px}
+.prose strong{color:var(--brand-dark)}
+.note{
+  border-left:4px solid var(--brand);background:var(--brand-light);
+  padding:14px 16px;border-radius:0 10px 10px 0;font-size:.9rem;color:var(--brand-dark);margin-top:18px;
+}
+.aside-card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px;box-shadow:var(--shadow);
+}
+.aside-card h3{font-size:1rem;color:var(--brand-dark);margin-bottom:14px}
+.rank li{display:flex;gap:12px;padding:11px 0;border-bottom:1px dashed var(--line);align-items:center}
+.rank li:last-child{border-bottom:0}
+.rank .no{
+  width:26px;height:26px;flex:0 0 26px;border-radius:8px;display:flex;align-items:center;justify-content:center;
+  font-size:.8rem;font-weight:700;background:var(--brand-light);color:var(--brand);
+}
+.rank li:nth-child(1) .no{background:var(--accent);color:#fff}
+.rank li:nth-child(2) .no{background:#5b8def;color:#fff}
+.rank li:nth-child(3) .no{background:#8fb4f5;color:#fff}
+.rank .t{font-size:.9rem;color:var(--ink);line-height:1.4}
+.rank .t span{display:block;font-size:.78rem;color:var(--muted)}
+.aside-card + .aside-card{margin-top:20px}
+
+/* ---------- faq ---------- */
+.faq{max-width:900px}
+.acc-item{background:#fff;border:1px solid var(--line);border-radius:var(--radius);margin-bottom:12px;overflow:hidden}
+.acc-btn{
+  width:100%;display:flex;justify-content:space-between;align-items:center;gap:14px;
+  padding:16px 18px;background:none;border:0;cursor:pointer;text-align:left;
+  font-size:.96rem;font-weight:600;color:var(--ink);font-family:inherit;
+}
+.acc-btn:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
+.acc-btn .plus{color:var(--brand);font-size:1.2rem;transition:transform .25s;flex:0 0 auto}
+.acc-item.open .acc-btn .plus{transform:rotate(45deg)}
+.acc-panel{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.acc-panel p{padding:0 18px 18px;font-size:.9rem;color:var(--ink-2)}
+
+/* ---------- CTA ---------- */
+.cta{
+  background:linear-gradient(135deg,#0e2f63,#1f6feb 88%);
+  color:#eaf2ff;border-radius:20px;padding:clamp(26px,4.6vw,48px);
+  display:grid;grid-template-columns:1.4fr auto;gap:24px;align-items:center;
+  box-shadow:0 20px 46px rgba(16,55,110,.28);
+}
+.cta h2{font-size:clamp(1.2rem,2.8vw,1.72rem);color:#fff}
+.cta p{margin-top:10px;color:#c2d8fb;font-size:.94rem;max-width:36em}
+
+/* ---------- footer ---------- */
+footer.site{background:#0c1f3d;color:#a9c0e0;padding:clamp(34px,5vw,56px) 0 26px;font-size:.88rem}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.2fr;gap:clamp(20px,3vw,32px)}
+footer.site h4{color:#e6effc;font-size:.94rem;margin-bottom:12px}
+footer.site a:hover{color:#fff;text-decoration:underline}
+footer.site li{padding:5px 0}
+.foot-brand .logo{color:#fff;margin-bottom:10px}
+.foot-brand p{color:#8ba7cd;font-size:.85rem;line-height:1.8}
+.copy{
+  margin-top:30px;padding-top:18px;border-top:1px solid rgba(255,255,255,.12);
+  display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#7d9ac2;font-size:.82rem;
+}
+
+/* ---------- floating controls ---------- */
+.fab-stack{position:fixed;right:16px;bottom:18px;display:flex;flex-direction:column;gap:10px;z-index:90}
+.fab{
+  width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:#fff;
+  box-shadow:var(--shadow);cursor:pointer;font-size:1rem;color:var(--brand-dark);
+  display:flex;align-items:center;justify-content:center;transition:.22s;font-family:inherit;
+}
+.fab:hover{background:var(--brand);color:#fff;border-color:var(--brand);transform:translateY(-2px)}
+#toTop{opacity:0;pointer-events:none}
+#toTop.show{opacity:1;pointer-events:auto}
+
+/* ---------- toast ---------- */
+.toast{
+  position:fixed;left:50%;bottom:30px;transform:translate(-50%,20px);
+  background:#10294f;color:#fff;padding:11px 20px;border-radius:10px;font-size:.88rem;
+  opacity:0;pointer-events:none;transition:.3s;z-index:200;box-shadow:0 10px 26px rgba(6,20,44,.34);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- modal ---------- */
+.modal{
+  position:fixed;inset:0;background:rgba(8,22,44,.6);display:none;
+  align-items:center;justify-content:center;padding:18px;z-index:210;
+}
+.modal.open{display:flex}
+.modal-box{
+  background:#fff;border-radius:16px;padding:26px;max-width:460px;width:100%;
+  box-shadow:0 26px 60px rgba(3,15,38,.4);position:relative;
+}
+.modal-box h3{color:var(--brand-dark);font-size:1.1rem;margin-bottom:10px}
+.modal-box p{font-size:.9rem;color:var(--ink-2)}
+.modal-close{
+  position:absolute;top:10px;right:12px;border:0;background:none;font-size:1.4rem;
+  color:var(--muted);cursor:pointer;line-height:1;
+}
+.modal-box .btn{margin-top:18px}
+
+/* ---------- responsive ---------- */
+@media (max-width:1024px){
+  .hero .wrap{grid-template-columns:1fr}
+  .hero-poster{max-width:520px;transform:none}
+  .split{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .cta{grid-template-columns:1fr}
+}
+@media (max-width:768px){
+  .burger{display:flex}
+  nav.main{
+    display:none;width:100%;order:5;margin:0 0 10px;
+    border-top:1px solid var(--line);padding-top:8px;
+  }
+  nav.main.open{display:block}
+  nav.main ul{flex-direction:column;gap:2px}
+  nav.main a{padding:11px 12px}
+  .hero-stats{gap:20px}
+  .grid-movies{grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr))}
+  .card-body p{font-size:.83rem}
+  .foot-grid{grid-template-columns:1fr}
+  .toolbar{padding:12px}
+}
+@media (max-width:420px){
+  .hero-actions .btn{flex:1 1 100%}
+  .card-body h3{font-size:.94rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="wrap nav-inner">
+    <a href="#top" class="logo"><span class="dot"></span>九七电影网影视大全</a>
+    <button class="burger" id="burger" aria-label="展开导航菜单" aria-expanded="false" aria-controls="mainnav"><span></span></button>
+    <nav class="main" id="mainnav" aria-label="主导航">
+      <ul>
+        <li><a href="#top" class="active">首页</a></li>
+        <li><a href="#library">影视片库</a></li>
+        <li><a href="#features">平台特色</a></li>
+        <li><a href="#guide">观影指南</a></li>
+        <li><a href="#ranking">热播榜单</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">影视大全 · 精选片库</span>
+        <h1>九七电影网影视大全，<em>好片一站看全</em></h1>
+        <p class="lead">从院线热映到经典老片，从都市剧集到高分纪录，九七电影网影视大全把分散在各类榜单里的内容重新整理成清晰的观影路径：按类型筛、按口碑排、按心情挑，几分钟就能找到今晚想看的那一部。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#library">进入影视片库</a>
+          <a class="btn btn-ghost" href="#guide">查看观影指南</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>12,800+</strong><span>收录影视条目</span></div>
+          <div><strong>36</strong><span>细分类型标签</span></div>
+          <div><strong>每日</strong><span>更新精选片单</span></div>
+        </div>
+      </div>
+      <figure class="hero-poster">
+        <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=900&q=70" alt="九七电影网影视大全影院放映厅场景，银幕与座位排列整齐" loading="eager" width="900" height="675">
+        <figcaption>九七电影网影视大全 · 本期精选专题：光影里的一座城</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="library">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">片库检索</span>
+        <h2>影视大全片库：搜索、筛选、收藏一步到位</h2>
+        <p>下方片单来自九七电影网影视大全的编辑精选，支持关键词即时过滤与类型标签切换，输入片名或题材即可快速定位。</p>
+      </div>
+
+      <div class="toolbar">
+        <label for="search" class="skip" style="position:static;padding:0;background:none;color:var(--ink)">搜索影视</label>
+        <input type="search" id="search" placeholder="搜索片名、类型或关键词，例如：悬疑、家庭、纪录片" autocomplete="off">
+        <div class="chips" role="group" aria-label="类型筛选">
+          <button class="chip on" data-cat="all" type="button">全部</button>
+          <button class="chip" data-cat="电影" type="button">电影</button>
+          <button class="chip" data-cat="剧集" type="button">剧集</button>
+          <button class="chip" data-cat="纪录" type="button">纪录片</button>
+          <button class="chip" data-cat="综艺" type="button">综艺</button>
+        </div>
+      </div>
+      <p class="filter-note" id="filterNote">当前展示 <b>8</b> 部精选条目</p>
+
+      <div class="grid-movies" id="movieGrid"></div>
+      <div class="empty" id="emptyState">没有找到匹配的影视条目，请尝试更换关键词或切换类型标签。</div>
+    </div>
+  </section>
+
+  <section class="feature-band" id="features">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">平台特色</span>
+        <h2>为什么选择九七电影网影视大全</h2>
+        <p>影视大全的价值不只在“多”，更在于把信息整理清楚。九七电影网影视大全围绕选片、检索、收藏、回顾四个动作打磨体验。</p>
+      </div>
+      <div class="grid-feat">
+        <article class="feat">
+          <div class="ico">检</div>
+          <h3>多维检索，省下找片时间</h3>
+          <p>支持片名、题材、年份、地区多条件组合，九七电影网影视大全把模糊的“我想看点什么”变成可执行的检索条件，避免在信息流里反复滑屏。</p>
+        </article>
+        <article class="feat">
+          <div class="ico">选</div>
+          <h3>编辑片单，主题化推荐</h3>
+          <p>按城市、季节、人生阶段组织专题片单，影视大全的编辑团队为每个片单撰写导语与看点提示，帮助观众在开场前就建立合理预期。</p>
+        </article>
+        <article class="feat">
+          <div class="ico">藏</div>
+          <h3>收藏与心愿单同步</h3>
+          <p>看到感兴趣的作品可一键加入心愿单，九七电影网影视大全会在本地保存你的选择，下一次打开时仍能接着上次的线索继续挑选。</p>
+        </article>
+        <article class="feat">
+          <div class="ico">评</div>
+          <h3>口碑与评分参考</h3>
+          <p>条目页汇总评分区间、观众短评与类型标签，影视大全用清晰的量化信息辅助判断，让“值不值得看”这件事更有依据。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="guide">
+    <div class="wrap split">
+      <div class="prose">
+        <h2>观影指南：用九七电影网影视大全找到对味的那部片</h2>
+        <p>很多人打开影视网站后，会先被推荐位吸引，再陷入选择困难。九七电影网影视大全的建议是：先确定此刻的<strong>观看场景</strong>，再决定题材。独自深夜时段更适合节奏舒缓、对白密集的作品；家庭共处时段则优先选择情节清晰、情绪向上的内容。</p>
+        <h3>第一步：按场景缩小范围</h3>
+        <p>周末整块时间，适合看结构完整的长片或一季完整剧集；通勤碎片时间，则可先看纪录短片或综艺单集。影视大全在片库中标注了单集时长与整体节奏，便于按可用时间挑选。</p>
+        <h3>第二步：参考口碑但不必盲从</h3>
+        <p>评分是平均值，不是判决书。九七电影网影视大全建议先看同类型作品中的相对位置，再结合自己的偏好：喜欢作者表达的观众，可以关注影像风格突出的文艺片；追求情节推进的观众，则适合类型化更彻底的作品。</p>
+        <h3>第三步：建立自己的观影记录</h3>
+        <p>把看过的片子加入收藏，写下两三句观后感，半年后回看会发现自己偏好的变化。影视大全的心愿单与收藏夹正是为此设计，让观影从一次性消费变成可积累的体验。</p>
+        <div class="note">九七电影网影视大全提示：合理安排观看时长，注意用眼休息，未成年人请在监护人陪同下选择适合的内容。</div>
+      </div>
+      <aside>
+        <div class="aside-card" id="ranking">
+          <h3>本周热播榜单</h3>
+          <ol class="rank" id="rankList">
+            <li><span class="no">1</span><span class="t">《长夜将明》<span>悬疑 · 剧集 · 评分 9.1</span></span></li>
+            <li><span class="no">2</span><span class="t">《山海来信》<span>纪录 · 自然 · 评分 8.9</span></span></li>
+            <li><span class="no">3</span><span class="t">《风从南方来》<span>剧情 · 电影 · 评分 8.7</span></span></li>
+            <li><span class="no">4</span><span class="t">《城市候鸟》<span>都市 · 剧集 · 评分 8.5</span></span></li>
+            <li><span class="no">5</span><span class="t">《手艺人》<span>人文 · 纪录 · 评分 8.4</span></span></li>
+          </ol>
+        </div>
+        <div class="aside-card">
+          <h3>片库小贴士</h3>
+          <p style="font-size:.9rem;color:var(--ink-2)">在九七电影网影视大全的搜索框输入“家庭”“悬疑”等题材词，可直接过滤出对应片单；搜索结果会随输入实时变化，点击类型标签可叠加筛选。</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap faq">
+      <div class="sec-head">
+        <span class="eyebrow">常见问题</span>
+        <h2>关于九七电影网影视大全的常见疑问</h2>
+        <p>以下为观众在使用影视大全片库时经常提出的问题，点击标题即可展开查看。</p>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" type="button" aria-expanded="false">九七电影网影视大全的片单多久更新一次？<span class="plus">＋</span></button>
+        <div class="acc-panel"><p>编辑精选片单通常每周更新一次，遇到节假日或重要影展节点会追加专题。片库中的题材标签与评分信息会随观众反馈持续调整，建议收藏本页以便随时回到最新版本。</p></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" type="button" aria-expanded="false">如何快速找到适合全家观看的影视作品？<span class="plus">＋</span></button>
+        <div class="acc-panel"><p>可在片库搜索框输入“家庭”“成长”“自然”等题材词，并选择纪录片或剧集类型。影视大全会在条目说明中标注内容基调与适宜人群，便于家长提前判断。</p></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" type="button" aria-expanded="false">收藏的影视条目会丢失吗？<span class="plus">＋</span></button>
+        <div class="acc-panel"><p>收藏状态保存在本地浏览器中，清理浏览器数据会导致记录丢失。九七电影网影视大全建议定期整理心愿单，把已看完的条目移出，让片单保持清爽。</p></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" type="button" aria-expanded="false">为什么同一部片在不同平台的评分不一样？<span class="plus">＋</span></button>
+        <div class="acc-panel"><p>评分反映的是各自用户群体的偏好分布。影视大全展示的评分为参考值，建议结合类型标签、制作背景与自身口味综合判断，不必只盯一个数字。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <h2>把想看的片子，先放进九七电影网影视大全的心愿单</h2>
+          <p>收藏、评分、专题片单，一套流程下来，你会发现选片也可以很轻松。现在就回到片库，把下一部想看的作品标记出来。</p>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <a class="btn btn-primary" href="#library">回到片库</a>
+          <button class="btn btn-ghost" type="button" id="shareBtn">分享本页</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="logo"><span class="dot"></span>九七电影网影视大全</div>
+        <p>以片单为线索，整理值得一看的电影、剧集与纪录片。九七电影网影视大全持续更新题材标签与口碑参考，让每一次选片都有据可依。</p>
+      </div>
+      <div>
+        <h4>快速导航</h4>
+        <ul>
+          <li><a href="#library">影视片库</a></li>
+          <li><a href="#features">平台特色</a></li>
+          <li><a href="#guide">观影指南</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>热门标签</h4>
+        <ul>
+          <li><a href="#library">悬疑剧集</a></li>
+          <li><a href="#library">自然纪录片</a></li>
+          <li><a href="#library">都市电影</a></li>
+          <li><a href="#library">人文综艺</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>使用说明</h4>
+        <p style="line-height:1.9;color:#8ba7cd;font-size:.85rem">本站为影视资讯与片单推荐页面，内容以介绍与检索为主，倡导正版观看，尊重创作者权益。</p>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© 2026 九七电影网影视大全 · 影视资讯与片单推荐</span>
+      <span>页面更新于 2026 年 12 月 3 日</span>
+    </div>
+  </div>
+</footer>
+
+<div class="fab-stack">
+  <button class="fab" id="favBtn" type="button" aria-pressed="false" title="收藏本站">☆</button>
+  <button class="fab" id="toTop" type="button" title="回到顶部">↑</button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose" type="button" aria-label="关闭弹窗">×</button>
+    <h3 id="modalTitle">分享本页</h3>
+    <p id="modalText">复制下方链接分享给朋友，或直接复制本页地址。感谢你关注九七电影网影视大全。</p>
+    <button class="btn btn-primary" id="copyLink" type="button">复制页面链接</button>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"九七电影网影视大全",
+  "url":"https://www.example.com/",
+  "description":"九七电影网影视大全，汇集热门电影、电视剧、综艺与动漫资源，提供高清在线观看与精选片单推荐。",
+  "inLanguage":"zh-CN",
+  "publisher":{
+    "@type":"Organization",
+    "name":"九七电影网影视大全"
+  },
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://www.example.com/search?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- 数据 ---------- */
+  var movies = [
+    {t:"长夜将明",cat:"剧集",tag:"悬疑",score:"9.1",year:"2026",desc:"一桩旧案牵出城市暗线，十二集短剧，节奏紧凑，适合连续观看。",img:"https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=700&q=65",alt:"悬疑剧集长夜将明海报，夜色中的城市街口"},
+    {t:"山海来信",cat:"纪录",tag:"自然",score:"8.9",year:"2025",desc:"沿山海线行走的自然纪录，镜头舒缓，适合周末午后安静观看。",img:"https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=700&q=65",alt:"自然纪录片山海来信画面，山谷与日光"},
+    {t:"风从南方来",cat:"电影",tag:"剧情",score:"8.7",year:"2026",desc:"小城青年的选择题，叙事干净，情绪收束在几个安静的长镜头里。",img:"https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=700&q=65",alt:"剧情电影风从南方来海报，海边公路远景"},
+    {t:"城市候鸟",cat:"剧集",tag:"都市",score:"8.5",year:"2025",desc:"聚焦异地打拼的年轻人，群像结构，适合与朋友边看边聊。",img:"https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=700&q=65",alt:"都市剧集城市候鸟画面，夜晚城市天际线"},
+    {t:"手艺人",cat:"纪录",tag:"人文",score:"8.4",year:"2024",desc:"走访六座城市的传统工坊，记录手艺与时间的关系，适合慢慢看。",img:"https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=700&q=65",alt:"人文纪录片手艺人画面，手工台与工具特写"},
+    {t:"周末放映室",cat:"综艺",tag:"访谈",score:"8.2",year:"2026",desc:"每期邀请一位幕后主创聊创作，节奏轻快，通勤时段也能听完一集。",img:"https://images.unsplash.com/photo-1524985069026-dd778a71c7b4?auto=format&fit=crop&w=700&q=65",alt:"访谈综艺周末放映室现场，演播室灯光"},
+    {t:"雾中列车",cat:"电影",tag:"悬疑",score:"8.0",year:"2025",desc:"密闭空间里的推理故事，线索清晰，适合喜欢解谜的观众。",img:"https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=700&q=65",alt:"悬疑电影雾中列车海报，雾气弥漫的铁轨"},
+    {t:"慢慢长大",cat:"剧集",tag:"家庭",score:"8.3",year:"2026",desc:"以家庭日常为主线的温柔剧集，适合全家一起看，讨论成长话题。",img:"https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=700&q=65",alt:"家庭剧集慢慢长大画面，书桌与窗边光线"}
+  ];
+
+  var grid = document.getElementById("movieGrid");
+  var note = document.getElementById("filterNote");
+  var empty = document.getElementById("emptyState");
+  var searchInput = document.getElementById("search");
+  var chips = Array.prototype.slice.call(document.querySelectorAll(".chip"));
+  var currentCat = "all";
+
+  function render(list){
+    grid.innerHTML = "";
+    list.forEach(function(item){
+      var card = document.createElement("article");
+      card.className = "card";
+      card.innerHTML =
+        '<div class="card-media">' +
+          '<img src="' + item.img + '" alt="' + item.alt + '" loading="lazy" width="700" height="438">' +
+          '<span class="badge">' + item.cat + '</span>' +
+          '<span class="score">' + item.score + '</span>' +
+        '</div>' +
+        '<div class="card-body">' +
+          '<h3>' + item.t + '</h3>' +
+          '<div class="meta">' + item.year + ' · ' + item.tag + ' · 九七电影网影视大全</div>' +
+          '<p>' + item.desc + '</p>' +
+          '<div class="card-foot">' +
+            '<span class="tagline">' + item.tag + '</span>' +
+            '<button class="like" type="button" aria-pressed="false"><span class="heart">♡</span><span class="num">128</span></button>' +
+          '</div>' +
+        '</div>';
+      grid.appendChild(card);
+    });
+    note.innerHTML = "当前展示 <b>" + list.length + "</b> 部精选条目";
+    empty.classList.toggle("show", list.length === 0);
+  }
+
+  function filter(){
+    var q = searchInput.value.trim().toLowerCase();
+    var list = movies.filter(function(m){
+      var catOk = currentCat === "all" || m.cat === currentCat;
+      var text = (m.t + m.cat + m.tag + m.desc).toLowerCase();
+      return catOk && (q === "" || text.indexOf(q) !== -1);
+    });
+    render(list);
+  }
+
+  searchInput.addEventListener("input", filter);
+  chips.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      chips.forEach(function(b){ b.classList.remove("on"); });
+      btn.classList.add("on");
+      currentCat = btn.getAttribute("data-cat");
+      filter();
+    });
+  });
+
+  render(movies);
+
+  /* 点赞（事件委托） */
+  grid.addEventListener("click", function(e){
+    var btn = e.target.closest(".like");
+    if(!btn) return;
+    var numEl = btn.querySelector(".num");
+    var heart = btn.querySelector(".heart");
+    var pressed = btn.getAttribute("aria-pressed") === "true";
+    var num = parseInt(numEl.textContent, 10);
+    if(pressed){
+      btn.setAttribute("aria-pressed","false");
+      heart.textContent = "♡";
+      numEl.textContent = num - 1;
+    }else{
+      btn.setAttribute("aria-pressed","true");
+      heart.textContent = "♥";
+      numEl.textContent = num + 1;
+      showToast("已记录你对这部作品的喜欢");
+    }
+  });
+
+  /* ---------- 移动端导航 ---------- */
+  var burger = document.getElementById("burger");
+  var nav = document.getElementById("mainnav");
+  burger.addEventListener("click", function(){
+    var open = burger.getAttribute("aria-expanded") === "true";
+    burger.setAttribute("aria-expanded", String(!open));
+    burger.setAttribute("aria-label", open ? "展开导航菜单" : "收起导航菜单");
+    nav.classList.toggle("open", !open);
+  });
+  nav.addEventListener("click", function(e){
+    if(e.target.tagName === "A" && window.innerWidth <= 768){
+      nav.classList.remove("open");
+      burger.setAttribute("aria-expanded","false");
+      burger.setAttribute("aria-label","展开导航菜单");
+    }
+  });
+
+  /* ---------- FAQ 手风琴 ---------- */
+  document.querySelectorAll(".acc-btn").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var item = btn.parentElement;
+      var panel = item.querySelector(".acc-panel");
+      var open = item.classList.contains("open");
+      document.querySelectorAll(".acc-item").forEach(function(other){
+        other.classList.remove("open");
+        other.querySelector(".acc-panel").style.maxHeight = null;
+        other.querySelector(".acc-btn").setAttribute("aria-expanded","false");
+      });
+      if(!open){
+        item.classList.add("open");
+        panel.style.maxHeight = panel.scrollHeight + "px";
+        btn.setAttribute("aria-expanded","true");
+      }
+    });
+  });
+
+  /* ---------- 收藏本站 ---------- */
+  var favBtn = document.getElementById("favBtn");
+  favBtn.addEventListener("click", function(){
+    var on = favBtn.getAttribute("aria-pressed") === "true";
+    favBtn.setAttribute("aria-pressed", String(!on));
+    favBtn.textContent = on ? "☆" : "★";
+    favBtn.title = on ? "收藏本站" : "已收藏";
+    showToast(on ? "已取消收藏" : "已收藏九七电影网影视大全");
+  });
+
+  /* ---------- 回到顶部 ---------- */
+  var toTop = document.getElementById("toTop");
+  window.addEventListener("scroll", function(){
+    toTop.classList.toggle("show", window.scrollY > 480);
+  }, {passive:true});
+  toTop.addEventListener("click", function(){
+    window.scrollTo({top:0, behavior:"smooth"});
+  });
+
+  /* ---------- Toast ---------- */
+  var toast = document.getElementById("toast");
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 2000);
+  }
+
+  /* ---------- 分享弹窗 ---------- */
+  var modal = document.getElementById("modal");
+  var modalClose = document.getElementById("modalClose");
+  var shareBtn = document.getElementById("shareBtn");
+  var copyBtn = document.getElementById("copyLink");
+
+  function openModal(){
+    modal.classList.add("open");
+    modalClose.focus();
+  }
+  function closeModal(){
+    modal.classList.remove("open");
+    shareBtn.focus();
+  }
+  shareBtn.addEventListener("click", openModal);
+  modalClose.addEventListener("click", closeModal);
+  modal.addEventListener("click", function(e){
+    if(e.target === modal) closeModal();
+  });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape" && modal.classList.contains("open")) closeModal();
+  });
+
+  copyBtn.addEventListener("click", function(){
+    var url = window.location.href;
+    function done(){
+      showToast("链接已复制，欢迎分享");
+      closeModal();
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done, function(){
+        showToast("复制失败，请手动复制地址栏链接");
+      });
+    }else{
+      var ta = document.createElement("textarea");
+      ta.value = url;
+      document.body.appendChild(ta);
+      ta.select();
+      try{ document.execCommand("copy"); done(); }
+      catch(err){ showToast("复制失败，请手动复制地址栏链接"); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* ---------- 导航高亮 ---------- */
+  var links = Array.prototype.slice.call(document.querySelectorAll("nav.main a"));
+  var sections = links.map(function(a){
+    return document.querySelector(a.getAttribute("href"));
+  }).filter(Boolean);
+
+  if("IntersectionObserver" in window){
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          links.forEach(function(l){
+            l.classList.toggle("active", l.getAttribute("href") === "#" + en.target.id);
+          });
+        }
+      });
+    }, {rootMargin:"-45% 0px -50% 0px"});
+    sections.forEach(function(s){ obs.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>
